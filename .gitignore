@@ -1,0 +1,13 @@
+# compiled files
+out/
+bin/
+*.class
+sources.txt
+
+# editor folders
+.vscode/
+.idea/
+*.iml
+
+# file created while the program runs
+activity.log

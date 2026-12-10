@@ -1,10 +1,15 @@
 package shelfwise.ui;
 
+import shelfwise.model.Book;
+import shelfwise.service.DefaultCatalog;
+
+import java.util.List;
 import java.util.Scanner;
 
 public class ConsoleMenu {
 
     private Scanner scanner = new Scanner(System.in);
+    private List<Book> catalog = DefaultCatalog.createBooks();
 
     public void start() {
         boolean running = true;
@@ -16,7 +21,7 @@ public class ConsoleMenu {
             switch (choice) {
                 case 1 -> System.out.println("View Pending Requests - coming soon");
                 case 2 -> System.out.println("Process Next Request - coming soon");
-                case 3 -> System.out.println("View Inventory & Budget - coming soon");
+                case 3 -> printCatalog();
                 case 4 -> System.out.println("Order New Copies - coming soon");
                 case 5 -> System.out.println("View Activity Log - coming soon");
                 case 6 -> System.out.println("Library Statistics - coming soon");
@@ -47,10 +52,20 @@ public class ConsoleMenu {
         System.out.print("Choose an option: ");
     }
 
+    // For now this shows only the catalog. Copies and budget will be added later.
+    private void printCatalog() {
+        System.out.println("--- Book Catalog ---");
+        for (Book book : catalog) {
+            System.out.printf("%-30s %-20s %-12s $%s%n",
+                    book.title(), book.author(), book.genre(), book.price());
+        }
+    }
 
+    // Reads one line and turns it into a number.
+    // Returns -1 if the user typed something that is not a number.
     private int readNumber() {
         if (!scanner.hasNextLine()) {
-            return 0;
+            return 0; // input was closed, so we exit
         }
         String line = scanner.nextLine().trim();
         try {
